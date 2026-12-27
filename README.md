@@ -96,3 +96,8 @@ java -cp out Checks
 ~~~
 
 The checks exercise alignment, low-texture fallback, candidate detection, blank scenes, unchanged and removed roofs, radar change, overlap, malformed input, dimensional limits and checkpoint loading. Generated fixtures are useful for verifying software behavior. They cannot establish accuracy on real disasters.
+
+
+## Demonstration
+
+https://github.com/user-attachments/assets/dee24e25-b3a1-49fe-abca-aa102cc084c2
