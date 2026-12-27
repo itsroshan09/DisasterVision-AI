@@ -120,7 +120,7 @@ A real-time demonstration of the application covering:
 
 | Before Disaster | After Disaster |
 |:---:|:---:|
-| <img width="1254" height="1254" alt="Florida Gulf Coast Neighborhood Aerial View" src="https://github.com/user-attachments/assets/f2f30020-adb9-4b47-a455-e2e4457ab9b5" />
+| <img width="1254" height="1254" alt="Florida Gulf Coast Neighborhood Aerial View" src="https://github.com/user-attachments/assets/f2f30020-adb9-4b47-a455-e2e4457ab9b5" /> |
 | <img width="1254" height="1254" alt="Tornado damage across suburban homes" src="https://github.com/user-attachments/assets/381af3a5-d92f-495e-a858-7e3a02619ecd" />
 |
 
