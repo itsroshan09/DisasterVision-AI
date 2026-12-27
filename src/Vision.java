@@ -4,7 +4,6 @@ import java.util.*;
 
 final class Vision {
     record Shift(int dx,int dy,double error) {}
-    record Result(Rectangle box,int severity,int agreement,double change,double radar) {}
 
     static int gray(int c) {
         return (77*((c>>16)&255)+150*((c>>8)&255)+29*(c&255))>>8;
@@ -18,12 +17,14 @@ final class Vision {
     static Shift align(BufferedImage a,BufferedImage b) {
         int w=a.getWidth(), h=a.getHeight(), m=Math.min(32,Math.min(w,h)/10);
         int step=Math.max(1,(int)Math.sqrt(w*h/6000.0));
+        int[] pre=a.getRGB(0,0,w,h,null,0,w);
+        int[] post=b.getRGB(0,0,w,h,null,0,w);
         Shift best=new Shift(0,0,Double.MAX_VALUE);
         for(int y=-m;y<=m;y++) for(int x=-m;x<=m;x++) {
             long sum=0;
             int count=0;
             for(int j=m;j<h-m;j+=step) for(int i=m;i<w-m;i+=step) {
-                sum+=Math.min(55,delta(a.getRGB(i,j),b.getRGB(i+x,j+y)));
+                sum+=Math.min(55,delta(pre[j*w+i],post[(j+y)*w+i+x]));
                 count++;
             }
             double error=(double)sum/count+0.001*(Math.abs(x)+Math.abs(y));
@@ -50,7 +51,7 @@ final class Vision {
             int t=Math.max(0,y-radius), b=Math.min(h,y+radius+1);
             long mean=(integral[b*stride+r]-integral[t*stride+r]-integral[b*stride+l]+integral[t*stride+l])/((r-l)*(b-t));
             int c=a.getRGB(x,y);
-            mask[y*w+x]=gray(c)>mean+29 && ((c>>8)&255)<((c>>16)&255)+24;
+            mask[y*w+x]=gray(c)>mean+29 && ((c>>8)&255)<((c>>16)&255)+12;
         }
         int[] q=new int[w*h];
         var boxes=new ArrayList<Rectangle>();
@@ -68,7 +69,7 @@ final class Vision {
             }
             int width=r-l+1,height=b-t+1;
             if(Math.min(width,height)>=6 && Math.max(width,height)<=160 &&
-               Math.max(width,height)<4*Math.min(width,height) && n>=0.48*width*height)
+               Math.max(width,height)<4*Math.min(width,height) && n>=90 && n>=0.48*width*height)
                 boxes.add(new Rectangle(l,t,width,height));
         }
         boxes.sort(Comparator.comparingInt((Rectangle b)->b.width*b.height).reversed());

@@ -245,8 +245,8 @@ function download(file,content,type){
   setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
 $('csv').onclick=()=>{
-  const lines=['tile,id,x,y,width,height,prediction,votes,changed_fraction,sar_change,review,manual']
-  batch.forEach(({data},i)=>data.regions.forEach(r=>lines.push([i+1,r.id,r.x,r.y,r.w,r.h,labels[r.level],r.votes,r.change,r.sar<0?'':r.sar,r.review,!!r.manual].join(','))))
+  const lines=['tile,synthetic_scene,model,id,x,y,width,height,prediction,votes,changed_fraction,sar_change,review,manual']
+  batch.forEach(({data,demo},i)=>data.regions.forEach(r=>lines.push([i+1,demo,data.custom?'custom':'synthetic',r.id,r.x,r.y,r.w,r.h,labels[r.level],r.votes,r.change,r.sar<0?'':r.sar,r.review,!!r.manual].join(','))))
   download('regions.csv',lines.join('\r\n'),'text/csv')
 }
 $('json').onclick=()=>download('assessment.json',JSON.stringify({labels,assessments:batch.map(({name,demo,data})=>({name,demo,...data}))},null,2),'application/json')
