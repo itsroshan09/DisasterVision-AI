@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DisasterVision AI · Assessment workspace</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/scene.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<header><nav><strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#086658"/><path d="m6 14 12-7 12 7-12 7zM6 19l12 7 12-7M6 24l12 7 12-7" stroke="#bafcdb" fill="none" stroke-width="2"/></svg>DisasterVision <em>AI</em></strong><span id="status">Connecting…</span><button id="demo">Demo scene</button><button id="upload" class="green">＋ New assessment</button></nav></header>
+<main>
+<section class="heading"><div><small id="mode">SYNTHETIC DEMO</small><h1 id="title">Riverside district</h1></div>
+<div class="actions"><button id="csv">↓ CSV</button><button id="json">↓ JSON</button><button id="print">Print report</button></div></section>
+<div class="layout">
+<article>
+<div class="toolbar"><div id="layers"><button data-layer="compare">Compare</button><button data-layer="damage" class="active">Damage</button><button data-layer="heat">Heatmap</button></div><button id="edit">＋ Draw region</button></div>
+<div id="stage"><canvas id="map" width="960" height="600" aria-label="Image comparison and building damage overlay"></canvas>
+<span id="tag">POST-EVENT</span><span id="rightTag" hidden>AFTER</span>
+<div id="loading" role="status">Preparing scene…</div></div>
+<div class="foot"><input id="slider" type="range" min="0" max="100" value="50" aria-label="Before image percentage" hidden><span id="meta"></span><button id="png">↓ Image</button></div>
+</article>
+<aside><small>ANALYSIS SUMMARY</small><h2><b id="total">—</b> candidate regions</h2><div id="bar"></div><div id="legend"></div>
+<div id="brief"></div><p id="model"></p></aside>
+</div>
+<p id="warning" role="alert"></p>
+<section class="queue"><div class="toolbar"><h3>Review queue</h3><select id="filter" aria-label="Filter by damage"><option value="">All classes</option></select><button id="reset">Reset regions</button></div>
+<div class="scroll"><table><thead><tr><th>Region</th><th>Prediction</th><th>Model votes</th><th>Changed pixels</th><th>SAR change</th><th>Review label</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>Research use only · Estimates require independent verification. Never use for dispatch or life-safety decisions.</footer>
+</main>
+<dialog id="dialog"><form id="form"><div class="toolbar"><h3>New assessment</h3><button type="button" id="close">Close</button></div>
+<p>Use matching PNG or JPEG tiles, 64–2048 px per side. For batches, select the same number on each side. Files pair by name order.</p>
+<label>Assessment name<input id="name" maxlength="64" placeholder="Event or location"></label>
+<div class="pair"><label>Before event<input id="before" type="file" accept="image/jpeg,image/png" multiple required><img alt=""></label>
+<label>After event<input id="after" type="file" accept="image/jpeg,image/png" multiple required><img alt=""></label></div>
+<details><summary>Optional SAR pair</summary><p>Use display-normalized images already aligned to the before tile. Single assessment only.</p>
+<div class="pair"><label>SAR before<input type="file" id="ra" accept="image/jpeg,image/png"></label><label>SAR after<input type="file" id="rb" accept="image/jpeg,image/png"></label></div></details>
+<p id="pairs"></p><p id="error" role="alert"></p><button class="green" id="submit">Analyze imagery →</button>
+</form></dialog>
+</body></html>
