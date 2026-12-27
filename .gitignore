@@ -1,0 +1,8 @@
+out/
+data/
+*.model
+*.class
+.env
+.idea/
+.vscode/
+__pycache__/
