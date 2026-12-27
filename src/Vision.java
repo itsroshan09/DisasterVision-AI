@@ -19,7 +19,20 @@ final class Vision {
         int step=Math.max(1,(int)Math.sqrt(w*h/6000.0));
         int[] pre=a.getRGB(0,0,w,h,null,0,w);
         int[] post=b.getRGB(0,0,w,h,null,0,w);
-        Shift best=new Shift(0,0,Double.MAX_VALUE);
+        // A textureless reference cannot establish a displacement.
+        double sumGray=0, sumSquared=0, residual=0;
+        int samples=0;
+        for(int j=m;j<h-m;j+=step) for(int i=m;i<w-m;i+=step) {
+            int k=j*w+i;
+            double value=gray(pre[k]);
+            sumGray+=value;
+            sumSquared+=value*value;
+            residual+=Math.min(55,delta(pre[k],post[k]));
+            samples++;
+        }
+        Shift origin=new Shift(0,0,residual/samples);
+        if(residual==0 || sumSquared/samples-Math.pow(sumGray/samples,2)<9) return origin;
+        Shift best=origin;
         for(int y=-m;y<=m;y++) for(int x=-m;x<=m;x++) {
             long sum=0;
             int count=0;
@@ -30,7 +43,7 @@ final class Vision {
             double error=(double)sum/count+0.001*(Math.abs(x)+Math.abs(y));
             if(error<best.error) best=new Shift(x,y,error);
         }
-        return best;
+        return best.error<origin.error*.97 ? best : origin;
     }
 
     // Local contrast mask followed by compact connected components.

@@ -34,6 +34,8 @@ public class Checks {
         check(s.dx()==4&&s.dy()==-3,"translation");
         check(Vision.roofs(a).size()==1,"one isolated roof");
         check(Vision.roofs(b).isEmpty(),"empty scene");
+        var flat=Vision.align(b,a);
+        check(flat.dx()==0&&flat.dy()==0,"untextured reference stays fixed");
         Server.model=Vision.baseline();
         String pre=encode(a), post=encode(b), same=pre+"\n"+pre+"\n\n\n";
         check(Server.analyze(same).contains("\"level\":0"),"unchanged image");
