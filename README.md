@@ -86,6 +86,57 @@ with urllib.request.urlopen(request) as response:
 
 The server serves a vanilla JavaScript canvas client and processes images in memory. Keep the default loopback binding. The service has no authentication or TLS. Avoid exposing it publicly.
 
+
+## 🎬 Project Demonstration
+
+Explore DisasterVision AI through a conceptual demonstration
+and a real application walkthrough.
+
+### 01. Project Overview & Working
+
+An animated demonstration explaining the problem statement,
+satellite image comparison, AI-based damage classification,
+and human-assisted verification.
+
+https://github.com/user-attachments/assets/dee24e25-b3a1-49fe-abca-aa102cc084c2
+
+---
+
+### 02. Live Application Walkthrough
+
+A real-time demonstration of the application covering:
+
+- Pre-disaster and post-disaster image uploads
+- Automatic image alignment
+- AI-powered damage classification
+- Interactive damage heatmaps
+- Manual region selection and verification
+- Assessment report generation
+
+
+---
+
+## 🛰️ Sample Disaster Assessment
+
+| Before Disaster | After Disaster |
+|:---:|:---:|
+| <img width="1254" height="1254" alt="Florida Gulf Coast Neighborhood Aerial View" src="https://github.com/user-attachments/assets/f2f30020-adb9-4b47-a455-e2e4457ab9b5" />
+| <img width="1254" height="1254" alt="Tornado damage across suburban homes" src="https://github.com/user-attachments/assets/381af3a5-d92f-495e-a858-7e3a02619ecd" />
+|
+
+> Synthetic tornado imagery used for functional demonstration.
+
+### Sample Analysis Results
+
+| Metric | Result |
+|---|---:|
+| Candidate regions | 36 |
+| No damage | 19 |
+| Minor damage | 12 |
+| Major damage | 2 |
+| Destroyed | 3 |
+| Decision trees | 35 |
+
 ## Verification
 
 With JDK 21 in the repository root run
@@ -96,8 +147,3 @@ java -cp out Checks
 ~~~
 
 The checks exercise alignment, low-texture fallback, candidate detection, blank scenes, unchanged and removed roofs, radar change, overlap, malformed input, dimensional limits and checkpoint loading. Generated fixtures are useful for verifying software behavior. They cannot establish accuracy on real disasters.
-
-
-## Demonstration
-
-https://github.com/user-attachments/assets/dee24e25-b3a1-49fe-abca-aa102cc084c2
