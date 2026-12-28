@@ -35,6 +35,30 @@ final class Forest {
         }
         return f;
     }
+    // Research-only alternative. Retain the original tree count, bag size and CART settings.
+    static Forest trainBalanced(List<Sample> rows) {
+        List<List<Sample>> groups = new ArrayList<>();
+        for (int c=0;c<4;c++) groups.add(new ArrayList<>());
+        for (Sample sample:rows) groups.get(sample.label()).add(sample);
+        if (groups.stream().anyMatch(List::isEmpty))
+            throw new IllegalArgumentException("Balanced sampling requires all four classes");
+        Forest f = new Forest();
+        for (int i=0;i<35;i++)
+            f.trees.add(f.grow(f.balancedBag(groups,Math.min(6000,rows.size())),0));
+        return f;
+    }
+
+    List<Sample> balancedBag(List<List<Sample>> groups,int size) {
+        var bag = new ArrayList<Sample>(size);
+        int offset = rng.nextInt(4);
+        for (int j=0;j<size;j++) {
+            var group = groups.get((offset+j)%4);
+            bag.add(group.get(rng.nextInt(group.size())));
+        }
+        Collections.shuffle(bag,rng);
+        return bag;
+    }
+
     private Node grow(List<Sample> rows, int depth) {
         int[] n = new int[4];
         for (Sample s:rows) n[s.label]++;
